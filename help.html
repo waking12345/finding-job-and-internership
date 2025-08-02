@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Finding Job & Internship</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Header */
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #298f1f;
+  padding: 15px 20px;
+  flex-wrap: wrap; /* Byoroshye ku mobile */
+}
+
+#header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 24px;
+}
+#search-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+#search-box {
+  width: 50%;
+  max-width: 500px;
+}
+#search-box input {
+  width: 100%;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+#buttons {
+  display: flex;
+  gap: 10px;
+}
+#sign-in, #sign-up {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#sign-in {
+  background-color: skyblue;
+}
+#sign-up {
+  background-color: orange;
+}
+
+/* Navigation */
+nav {
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+nav ul {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+  margin: 0;
+  list-style: none;
+}
+nav ul li {
+  margin: 0 15px;
+}
+nav ul li a {
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  color: #333;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+nav ul li a:hover {
+  background-color: #298f1f;
+  color: #fff;
+}
+ nav ul li a.active {
+  border-bottom: 2px solid #5683d6; /* Umurongo wo hasi w'ubururu */
+  color: #3003d1;
+  font-weight: bold;
+}
+/* Hero Section */
+
+.card h3 {
+  margin-top: 0;
+  color: #298f1f;
+  font-size: 20px;
+}
+.card p {
+  font-size: 14px;
+  margin: 10px 0;
+  line-height: 1.4;
+}
+.apply {
+  margin-top: auto;
+  padding: 10px;
+  background-color: #298f1f;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.apply:hover {
+  background-color: #45a049;
+}
+.hero h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+.hero p {
+  font-size: 20px;
+}
+
+/* Content Section y’amakuru na internships */
+.section {
+ 
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 20px;
+ 
+}
+.card {
+  background-color:green;
+  width: 28%;
+  height: 400px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px  rgb(179, 235, 95);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s;
+
+}
+.card:hover {
+  transform: translateY(-10px);
+}
+.card h3 {
+  margin-top: 0;
+  color: black;
+  font-size: 25px;
+}
+.card p {
+  font-size: 14px;
+  margin: 10px 0;
+  line-height: 1.4;
+}
+.apply {
+  margin-top: auto;
+  padding: 10px;
+  background-color: #298f1f;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.apply:hover {
+  background-color: #45a049;
+}
+
+/* Footer */
+footer {
+  background-color: #333;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  #header {
+    flex-direction: column;
+    align-items: center;
+  }
+  #search-container {
+    width: 100%;
+  }
+  #search-box {
+    width: 80%;
+  }
+  nav ul {
+    flex-direction: column;
+  }
+  .section {
+    flex-direction: column;
+    
+  }
+  .card {
+    width: 40%;
+    height: 400px;
+  }
+}
+.buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Buttons */
+button.company-btn {
+  padding: 15px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4CAF50;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+button.company-btn:hover {
+  background-color: #45a049;
+}
+
+/* Ahantu amakuru agaragarira */
+#company-info {
+  width: 100%;
+  height: 380px;
+  margin-top: -60px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  max-width: 600px;
+  background-color: #f9f9f9;
+  margin-left: 50%;
+}
+
+body {
+  
+  font-family: 'Arial', sans-serif;
+  
+}
+
+
+#card{margin-left: 69%;
+width: 90%;
+margin-top: -515px;
+height: 400px;}
+.apply {
+  margin-top: auto;
+  padding: 10px;
+  background-color: rgb(71, 231, 71);
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.apply:hover {
+  background-color: #45a049;
+}
+
+/* Amafoto y' slider */
+.slides {
+    display: flex;
+  width: 300%; /* niba ufite amafoto 3, 100% ku ifoto */
+  transition: transform 1s ease-in-out;
+}
+
+/* Amafoto y’umunsi */
+.slide {
+  width: 100%;
+  flex-shrink: 0;
+  height: 400px; /* ihuza n'amafoto */
+}
+
+/* Buttons zo kugenzura slider */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.4);
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20px;
+  user-select: none;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Text hejuru ya slider */
+h2 {
+  margin-top: -40px;
+  font-size: 36px;
+}
+p {
+  font-size: 20px;
+  margin-top: 10px;
+}
+.secti{display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: #fff;
+  margin-left: 73%;
+  margin-top: -703px;
+}
+.secti{flex-direction: column;
+   }
+   .buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  
+
+}
+
+/* Buttons */
+button.company-btn {
+  padding: 15px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4CAF50;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+  
+}
+button.company-btn:hover {
+  background-color: #45a049;
+}
+
+/* Ahantu amakuru agaragarira */
+
+
+
+
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div id="header">
+  <h1>Finding Job & Internship</h1>
+  <div id="search-container">
+    <div id="search-box">
+     <input class="search-input" type="text" placeholder="Search for jobs or internships..." />
+    </div>
+  </div>
+  <div id="buttons">
+    <button id="sign-in">Sign In</button>
+    <button id="sign-up">Sign Up</button>
+  </div>
+</div>
+<!-- Search Results Display -->
+<div id="search-results" style="display:none;">
+  <h4>Results:</h4>
+  <ul id="results-list"></ul>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li><a href="internership.html">Internership</li>
+    <li><a href="job.html">Job</a></li>
+    <li><a href="advertisement.html">Advertisement</a></li>
+    <li><a href="aboutus.html">About Us</a></li>
+    <li><a href="help.html">Help</a></li>
+  </ul>
+</nav>
+
+<style>
+    
+/* Hero section ikubiyemo slider na text */
+.hero
+{
+  width: 92%;
+  position: relative;
+     padding: 50px 54px;
+  text-align: center;
+  color: black;
+  background-color: #000000;
+  height: 700px;
+}
+
+/* Slider container */
+.slider-container {
+  position: relative;
+  width: 41%;
+  height: 400px;
+  
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(93, 201, 93, 0.2);
+  margin-top: -400px;
+  
+}
+#card{margin-left: 69%;
+width: 90%;
+margin-top: -515px;
+height: 400px;}
+.car{ background-color: rgb(116, 168, 116);
+    position: relative;
+    margin: 0 auto;
+  width: 28%;
+  height: 400px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s;
+  margin-left: 70%;
+  margin-top: -400px;
+  overflow: hidden;
+  
+}
+.car:hover {
+  transform: translateY(-10px);
+}
+.car h3 {
+  margin-top: 0;
+  color: green;
+  font-size: 20px;
+}
+.car p {
+  font-size: 14px;
+  margin: 10px 0;
+  line-height: 1.4;
+}
+.apply {
+  margin-top: auto;
+  padding: 10px;
+  background-color: green;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.apply:hover {
+  background-color: #45a049;
+}
+
+/* Amafoto y' slider */
+.slides {
+    display: flex;
+  width: 300%; /* niba ufite amafoto 3, 100% ku ifoto */
+  transition: transform 1s ease-in-out;
+}
+
+/* Amafoto y’umunsi */
+.slide {
+  width: 100%;
+  flex-shrink: 0;
+  height: 400px; /* ihuza n'amafoto */
+}
+
+/* Buttons zo kugenzura slider */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.4);
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20px;
+  user-select: none;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Text hejuru ya slider */
+h2 {
+  margin-top: -40px;
+  font-size: 36px;
+}
+p {
+  font-size: 20px;
+  margin-top: 10px;
+}
+.secti{display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: #fff;
+  margin-left: 73%;
+  margin-top: -703px;
+}
+.secti{flex-direction: column;
+   }
+   .buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  
+
+}
+
+/* Buttons */
+button.company-btn {
+  padding: 15px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4CAF50;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+  
+}
+button.company-btn:hover {
+  background-color: #45a049;
+}
+
+/* Ahantu amakuru agaragarira */
+
+
+</style>
+</head>
+<body>
+
+<!-- Hero section with slider -->
+<div class="hero">
+ 
+  <h2 style="color: white;">Welcome to Our Job  & Internship Platform</h2>
+  <p style="color: white;">please write the issues you want to ask software manager</p><br><br><br><br><br><br>
+  
+<textarea id="help"placeholder="type the question you want to ask for software manager"
+ style="width: 70%;height: 240px;font-size: 18px; border: 1px solid #ccc;background-color: #333;border-radius: 4px;color: whitesmoke;"></textarea><br><br><br><br>
+<label style="color: white;">Please Input you email adress</label><br>
+<input type="email"id="email" style="width: 30%;height: 34px;font-size: 14px;border-radius: 4px;border: 1px solid #ccc; "><BR><BR>
+<button id="but" style="width: 8%;height: 34px;background-color: #62f355;border: 1px solid white;border-radius: 12px;margin-left: 60%;margin-top: 50px;">SEND</button>
+<center><div id="confirmation-message" style="margin-top: 20px; color: black;
+ font-weight: bold;font-size: 18px;background-color: #ccc;width: 60%;">
+ </div></center>
+
+</div>
+<div style="width: 100%;height: 280px;background-color: #0f0c0c;
+color: white;text-align: center;justify-content: center;align-items: center;align-content: center;">
+
+  <h6 style="margin-right: 90%;font-size: 15px;">
+    OUR PARTERNER<br><br>
+    
+
+      <ul style="margin-right: 90%;font-size: 15px;">
+        <li>Netlify</li>
+        <li>Gmail</li>
+        <li>Google images</li>
+        <li>Github</li>
+        
+      </ul>
+
+
+  </h6>
+
+<p style="margin-top: -100px;">
+  <h5>CONTACT:</h5>
+ <strong> Phone:</strong>   0796011275<br>
+  <strong>Email:</strong>   gilbertkaranganwa2@gmail.com<br>
+  <strong>Instgram:</strong>   gilbert karanganwa<br>
+  <strong>Facebook:</strong>   GiLbert karanganwa<br>
+  <strong>Watsapp:</strong>   +250 796011275
+</p>
+&copy; 2025 Finding Job & Internship Platform. All rights reserved.
+</div>
+
+<script>
+ 
+
+ 
+  // Banziriza uri kuri iyi page
+  const currentPage = window.location.pathname;
+
+  // Gendagenda buri link urebe iyo ihuye
+  document.querySelectorAll("nav ul li a").forEach(link => {
+    if(link.href.includes(`${currentPage}`)) {
+      link.classList.add("active");
+    }
+  });
+  document.getElementById("but").addEventListener("click", function () {
+    const email = document.getElementById("email").value.trim();
+    const question = document.getElementById("help").value.trim();
+    const messageBox = document.getElementById("confirmation-message");
+
+    if (email === "" || question === "") {
+      messageBox.style.color = "red";
+      messageBox.innerText = "Please fill in both your email and the question.";
+      
+      // Gusiba message nyuma y'amasegonda 5
+      setTimeout(function () {
+        messageBox.innerText = "";
+      }, 5000);
+    } else {
+      messageBox.style.color = "green";
+      messageBox.innerText = "✅ The Answer For Your Question Will be Sent to " + email;
+      
+      // Gusiba message nyuma y'amasegonda 5
+      setTimeout(function () {
+        messageBox.innerText = "";
+      }, 5000);
+
+      document.getElementById("email").value = "";
+      document.getElementById("help").value = "";
+    }
+  });
+</script>
+
+ 
+</body>
+</html>

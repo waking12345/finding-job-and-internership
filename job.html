@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Internship Opportunities</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #7ea8e7;
+    }
+
+    #header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #298f1f;
+      padding: 15px 20px;
+      flex-wrap: wrap;
+    }
+
+    #header h1 {
+      margin: 0;
+      color: #fff;
+      font-size: 24px;
+    }
+
+    #search-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    #search-box input {
+      width: 100%;
+      max-width: 500px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    #buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    #sign-in, #sign-up {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #sign-in { background-color: skyblue; }
+    #sign-up { background-color: orange; }
+
+    nav {
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      color: #333;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    nav ul li a:hover {
+      background-color: #298f1f;
+      color: #fff;
+    }
+
+    #hero {
+      text-align: center;
+      background-color: #000;
+      color: white;
+      padding: 40px 54px;
+      width: 92%;
+    }
+
+    .slider-container {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      margin: auto;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      transition: transform 50000s ease-in-out;
+    }
+
+    .slide {
+      width: 100%;
+      height: 350px;
+      flex-shrink: 0;
+    }
+   
+    
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 40px;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: rgb(18, 41, 18);
+      color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgb(179, 235, 95);
+      padding: 5px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 60%;
+      height: 200px;
+    }
+
+    .card.visible {
+      display: flex;
+    }
+
+    .card img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .card p {
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    .apply {
+      margin-top: auto;
+      padding: 8px;
+      background-color: #298f1f;
+      color: #fff;
+      text-align: center;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #companyDetails {
+      background: white;
+      color: black;
+      max-width: 900px;
+      margin: 20px auto 50px;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      display: none;
+      text-align: left;
+      position: relative;
+    }
+
+    #companyDetails h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    #companyDetails img.logo {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    #companyDetails .images {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    #companyDetails .images img {
+      width: 150px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    #companyDetails p {
+      margin: 5px 0;
+    }
+
+    #companyDetails .about-info {
+      margin-top: 15px;
+      font-style: italic;
+      background: #f0f0f0;
+      padding: 12px;
+      border-radius: 8px;
+      color: #333;
+      border-left: 5px solid #298f1f;
+    }
+
+    #companyDetails .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #298f1f;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 20px;
+      line-height: 30px;
+      cursor: pointer;
+    }
+
+    #companyDetails form {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #companyDetails form label {
+      font-weight: bold;
+    }
+
+    #companyDetails form input, #companyDetails form select, #companyDetails form textarea {
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    #companyDetails form button {
+      background-color: #298f1f;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 150px;
+      align-self: center;
+    }
+
+    footer {
+      background-color: #3f3939;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+      .prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.4);
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20px;
+  user-select: none;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+   nav ul li a.active {
+  border-bottom: 2px solid #5683d6; /* Umurongo wo hasi w'ubururu */
+  color: #3003d1;
+  font-weight: bold;
+}
+
+
+    @media(max-width: 768px) {
+      .section {
+        grid-template-columns: 1fr;
+      }
+
+      #companyDetails .images {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #companyDetails .images img {
+        width: 80%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="header">
+    <h1>Finding Job & Internship</h1>
+    <div id="search-container">
+      <div id="search-box">
+        <input class="search-input" type="text" placeholder="Search for jobs or internships..." />
+      </div>
+    </div>
+    <div id="buttons">
+      <button id="sign-in">Sign In</button>
+      <button id="sign-up">Sign Up</button>
+    </div>
+  </div>
+  <!-- Search Results Display -->
+<div id="search-results" style="display:none;">
+  <h4>Results:</h4>
+  <ul id="results-list"></ul>
+</div>
+
+  <nav>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="internership.html">Internership</a></li>
+      <li><a href="job.html">Job</a></li>
+      <li><a href="advertisement.html">Advertisement</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="help.html">Help</a></li>
+    </ul>
+  </nav>
+
+  <div id="hero">
+    <h1>Discovering Jobs in Rwanda</h1>
+    <div class="slider-container">
+      <div id="slides" class="slides">
+        <div class="slide"><img src="" alt="Slide 1"></div>
+        <div class="slide"><img src="" alt="Slide 2"></div>
+        <div class="slide"><img src="" alt="Slide 3"></div>
+      
+      </div>
+      <button class="prev" id="prevBtn">❮</button>
+    <button class="next" id="nextBtn">❯</button>
+    </div>
+
+    <h2 style="color: white; margin-top: 40px;">Available job Companies In Rwanda</h2>
+
+    <div class="section" id="cardSlider">
+      <div class="card" data-id="mineduc"><img src="oip.webp"><h3>MINEDUC</h3><p>IT & Education internship</p><a href="#" class="apply">Apply Now</a></div>
+      <div class="card" data-id="rra"><img src="rra.webp"><h3>RRA</h3><p>Finance and tax internship</p><a href="#" class="apply">Apply Now</a></div>
+      <div class="card" data-id="mtn"><img src="g.png"><h3>MTN Rwanda</h3><p>Customer support, ICT</p><a href="#" class="apply">Apply Now</a></div>
+      <div class="card" data-id="bktech"><img src="bk.webp"><h3>BK Tech House</h3><p>Software dev internships</p><a href="#" class="apply">Apply Now</a></div>
+      <div class="card" data-id="undp"><img src="l.jpeg"><h3>UNDP</h3><p>Development studies</p><a href="#" class="apply">Apply Now</a></div>
+      <div class="card" data-id="rdb"><img src="r.png"><h3>RDB</h3><p>Entrepreneurship support</p><a href="#" class="apply">Apply Now</a></div>
+      <div class="card" data-id="reg"><img src="reg.png"><h3>REG</h3><p>Engineering internships</p><a href="#" class="apply">Apply Now</a></div>
+      <div class="card" data-id="bdf"><img src="p.jpeg"><h3>BDF</h3><p>Business and finance</p><a href="#" class="apply">Apply Now</a></div>
+      <div class="card" data-id="wasac"><img src="wa.jpeg"><h3>WASAC</h3><p>Environmental programs</p><a href="#" class="apply">Apply Now</a></div>
+      <div class="card" data-id="airtel"><img src="aitel.png"><h3>Airtel</h3><p>Marketing & telecom</p><a href="#" class="apply">Apply Now</a></div>
+      <div class="card" data-id="fawe"><img src="fawe.jpeg"><h3>FAWE Rwanda</h3><p>Gender & education</p><a href="#" class="apply">Apply Now</a></div>
+      <div class="card" data-id="usaid"><img src="usaid.jpeg"><h3>USAID Rwanda</h3><p>Health science program</p><a href="#" class="apply">Apply Now</a></div>
+    </div>
+
+    <div id="companyDetails">
+      <button class="close-btn" title="Close">&times;</button>
+      <img src="" alt="Company Logo" class="logo" />
+      <h2 id="compName"></h2>
+      <p id="compDesc"></p>
+      <p><strong>Location:</strong> <span id="compLocation"></span></p>
+      <p><strong>Duration:</strong> <span id="compDuration"></span></p>
+      <div class="about-info" id="compAbout"></div><br><br>
+      <div class="images" id="compImages"></div>
+
+      <form id="applyForm"></form>
+    </div>
+  </div>
+ <div style="width: 100%;height: 280px;background-color: #0f0c0c;
+color: white;text-align: center;justify-content: center;align-items: center;align-content: center;">
+
+  <h6 style="margin-right: 90%;font-size: 15px;">
+    OUR PARTERNER<br><br>
+    
+
+      <ul style="margin-right: 90%;font-size: 15px;">
+        <li>Netlify</li>
+        <li>Gmail</li>
+        <li>Google images</li>
+        <li>Github</li>
+        
+      </ul>
+
+
+  </h6>
+
+<p style="margin-top: -100px;">
+  <h5>CONTACT:</h5>
+ <strong> Phone:</strong>   0796011275<br>
+  <strong>Email:</strong>   gilbertkaranganwa2@gmail.com<br>
+  <strong>Instgram:</strong>   gilbert karanganwa<br>
+  <strong>Facebook:</strong>   GiLbert karanganwa<br>
+  <strong>Watsapp:</strong>   +250 796011275
+</p>
+&copy; 2025 Finding Job & Internship Platform. All rights reserved.
+</div>
+
+  <script>
+
+  
+
+
+// Banziriza uri kuri iyi page
+  const currentPage = window.location.pathname;
+
+  // Gendagenda buri link urebe iyo ihuye
+  document.querySelectorAll("nav ul li a").forEach(link => {
+    if(link.href.includes(`${currentPage}`)) {
+      link.classList.add("active");
+    }
+  });
+
+  //slider logic
+    let currentIndex = 0;
+    const slides = document.getElementById("slides");
+
+    function moveSlide(direction) {
+      const totalSlides = slides.children.length;
+      currentIndex = (currentIndex + direction + totalSlides) % totalSlides;
+      slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+    setInterval(() => moveSlide(1), 5000);
+
+    const allCards = document.querySelectorAll('#cardSlider .card');
+    const cardsPerGroup = 9;
+    let cardStartIndex = 0;
+
+    function showNextCardGroup() {
+      allCards.forEach(card => card.classList.remove('visible'));
+      for (let i = 0; i < cardsPerGroup; i++) {
+        const cardIndex = (cardStartIndex + i) % allCards.length;
+        allCards[cardIndex].classList.add('visible');
+      }
+      cardStartIndex = (cardStartIndex + cardsPerGroup) % allCards.length;
+    }
+    showNextCardGroup();
+    setInterval(showNextCardGroup, 10000);
+
+    const companyData = {
+      mineduc: {
+        name: "MINEDUC",
+        desc: "IT & Education jobs program.",
+        location: "Kigali, Rwanda",
+        duration: "6 months",
+        aboutInfo: "MINEDUC is the Ministry of Education in Rwanda responsible for education policy, curriculum development and fostering ICT in education.",
+        logo: "oip.webp",
+        images: ["m.jpeg", "k.jpeg", "h.jpeg"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Phone Number", type: "tel", name: "phone", required: true },
+          { label: "Field of Study", type: "text", name: "field", required: true }
+        ]
+      },
+      rra: {
+        name: "RRA",
+        desc: "Finance and tax jobs with hands-on experience.",
+        location: "Kigali, Rwanda",
+        duration: "4 months",
+        aboutInfo: "The Rwanda Revenue Authority is responsible for tax collection and enforcement in Rwanda, offering jobs in finance and tax administration.",
+        logo: "rra.webp",
+        images: ["a.jpeg", "c.jpeg"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Tax Knowledge Level", type: "select", name: "taxlevel", options: ["Beginner", "Intermediate", "Advanced"], required: true }
+        ]
+      },
+      mtn: {
+        name: "MTN Rwanda",
+        desc: "Customer support and ICT jobs.",
+        location: "Kigali, Rwanda",
+        duration: "5 months",
+        aboutInfo: "MTN Rwanda is a leading telecom provider offering jobs in customer service and information communication technology.",
+        logo: "g.png",
+        images: ["d.jpeg", "e.jpeg", "f.jpeg"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Experience with Customer Service", type: "select", name: "experience", options: ["None", "Some", "Extensive"], required: false }
+        ]
+      },
+      bktech: {
+         logo: "bk.webp",
+        name: "BK Tech House",
+        desc: "Software development job.",
+        location: "Kigali, Rwanda",
+        duration: "6 months",
+        aboutInfo: "BK Tech House is the IT innovation hub of Bank of Kigali focused on software development and technology solutions.",
+        images: ["bkk.webp", "b.webp"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Programming Languages Known", type: "textarea", name: "programming_languages", required: true }
+        ]
+      },
+      undp: {
+        name: "UNDP",
+        desc: "Development studies jobs.",
+        location: "Kigali, Rwanda",
+        duration: "5 months",
+        aboutInfo: "The United Nations Development Programme focuses on sustainable development and poverty eradication, offering relevant jobs programs.",
+        logo: "l.jpeg",
+        images: ["J.JPEG", "images.jpeg"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Relevant Experience", type: "textarea", name: "experience", required: false }
+        ]
+      },
+      rdb: {
+        name: "RDB",
+        desc: "Entrepreneurship support jobs.",
+        location: "Kigali, Rwanda",
+        duration: "4 months",
+        aboutInfo: "Rwanda Development Board promotes investment and entrepreneurship, providing job for young entrepreneurs.",
+        logo: "r.png",
+        images: ["m.jpeg", "n.jpeg"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Business Idea Summary", type: "textarea", name: "business_idea", required: true }
+        ]
+      },
+      reg: {
+        name: "REG",
+        desc: "Engineering jobs.",
+        location: "Kigali, Rwanda",
+        duration: "6 months",
+        aboutInfo: "Rwanda Energy Group focuses on electricity generation and distribution, offering engineering jobs.",
+        logo: "reg.png",
+        images: ["reg.jpeg", "rg.jpeg"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Engineering Discipline", type: "select", name: "discipline", options: ["Civil", "Electrical", "Mechanical", "Other"], required: true }
+        ]
+      },
+      bdf: {
+        name: "BDF",
+        desc: "Business and finance jobs.",
+        location: "Kigali, Rwanda",
+        duration: "5 months",
+        aboutInfo: "Business Development Fund supports SMEs growth, providing jobs in business and finance sectors.",
+        logo: "p.jpeg",
+        images: ["v.jpeg", "bd.jpeg"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Field of Interest", type: "text", name: "interest", required: true }
+        ]
+      },
+      wasac: {
+        name: "WASAC",
+        desc: "Environmental programs jobs.",
+        location: "Kigali, Rwanda",
+        duration: "4 months",
+        aboutInfo: "Water and Sanitation Corporation focuses on clean water and sanitation services, offering jobs in environmental programs.",
+        logo: "wa.jpeg",
+        images: ["wasac.jpeg", "was.jpeg"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Environmental Studies Background", type: "textarea", name: "background", required: false }
+        ]
+      },
+      airtel: {
+        name: "Airtel",
+        desc: "Marketing & telecom jobs.",
+        location: "Kigali, Rwanda",
+        duration: "5 months",
+        aboutInfo: "Airtel Rwanda is a major telecom provider offering marketing and telecommunications jobs.",
+        logo: "aitel.png",
+        images: ["q.jpeg", "o.jpeg"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Marketing Experience", type: "select", name: "marketing_exp", options: ["None", "Some", "Extensive"], required: false }
+        ]
+      },
+      fawe: {
+        name: "FAWE Rwanda",
+        desc: "Gender & education jobs.",
+        location: "Kigali, Rwanda",
+        duration: "4 months",
+        aboutInfo: "Forum for African Women Educationalists promotes gender equality and education, offering jobs in these fields.",
+        logo: "fawe.jpeg",
+        images: ["v.jpeg", "x.jpeg"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Interest in Gender Studies", type: "textarea", name: "interest_gender", required: false }
+        ]
+      },
+      usaid: {
+        name: "USAID Rwanda",
+        desc: "Health science program jobs.",
+        location: "Kigali, Rwanda",
+        duration: "6 months",
+        aboutInfo: "USAID Rwanda supports health and development initiatives, offering jobs in health science programs.",
+        logo: "usaid.jpeg",
+        images: ["us.jpeg", "uh.jpeg"],
+        form: [
+          { label: "Full Name", type: "text", name: "fullname", required: true },
+          { label: "Email", type: "email", name: "email", required: true },
+          { label: "Health Science Background", type: "textarea", name: "health_background", required: false }
+        ]
+      }
+    };
+
+    const companyDetails = document.getElementById("companyDetails");
+    const compName = document.getElementById("compName");
+    const compDesc = document.getElementById("compDesc");
+    const compLocation = document.getElementById("compLocation");
+    const compDuration = document.getElementById("compDuration");
+    const compImages = document.getElementById("compImages");
+    const compLogo = companyDetails.querySelector(".logo");
+    const compAbout = document.getElementById("compAbout");
+    const applyForm = document.getElementById("applyForm");
+    const closeBtn = companyDetails.querySelector(".close-btn");
+
+    function clearForm() {
+      applyForm.innerHTML = "";
+    }
+
+    function createFormField(field) {
+      let fieldElem;
+
+      if(field.type === "select") {
+        fieldElem = document.createElement("select");
+        fieldElem.name = field.name;
+        if(field.required) fieldElem.required = true;
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = "-- Select --";
+        defaultOption.disabled = true;
+        defaultOption.selected = true;
+        fieldElem.appendChild(defaultOption);
+        field.options.forEach(opt => {
+          const option = document.createElement("option");
+          option.value = opt;
+          option.textContent = opt;
+          fieldElem.appendChild(option);
+        });
+      } else if(field.type === "textarea") {
+        fieldElem = document.createElement("textarea");
+        fieldElem.name = field.name;
+        if(field.required) fieldElem.required = true;
+        fieldElem.rows = 4;
+      } else {
+        fieldElem = document.createElement("input");
+        fieldElem.type = field.type;
+        fieldElem.name = field.name;
+        if(field.required) fieldElem.required = true;
+      }
+
+      return fieldElem;
+    }
+
+    function showCompanyDetails(id) {
+      const data = companyData[id];
+      if(!data) return;
+
+      compName.textContent = data.name;
+      compDesc.textContent = data.desc;
+      compLocation.textContent = data.location;
+      compDuration.textContent = data.duration;
+      compLogo.src = data.logo;
+      compLogo.alt = data.name + " logo";
+      compAbout.textContent = data.aboutInfo || "";
+
+      // Clear images container then add images
+      compImages.innerHTML = "";
+      data.images.forEach(src => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = data.name + " image";
+        compImages.appendChild(img);
+      });
+
+      // Build form
+      clearForm();
+      data.form.forEach(field => {
+        const label = document.createElement("label");
+        label.textContent = field.label;
+        const input = createFormField(field);
+        applyForm.appendChild(label);
+        applyForm.appendChild(input);
+      });
+
+      // Add submit button
+      const submitBtn = document.createElement("button");
+      submitBtn.type = "submit";
+      submitBtn.textContent = "Submit Application";
+      applyForm.appendChild(submitBtn);
+
+      // Show company detail div
+      companyDetails.style.display = "block";
+      companyDetails.scrollIntoView({ behavior: "smooth" });
+    }
+
+    closeBtn.onclick = () => {
+      companyDetails.style.display = "none";
+      clearForm();
+    };
+
+    document.querySelectorAll(".apply").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        const card = e.target.closest(".card");
+        const id = card.getAttribute("data-id");
+        showCompanyDetails(id);
+      });
+    });
+
+    applyForm.addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Thank you for your application!");
+      applyForm.reset();
+      companyDetails.style.display = "none";
+    });
+    
+  const searchInput = document.getElementById('search-input');
+  const content = document.getElementById('content-area');
+  const resultsContainer = document.getElementById('search-results');
+  const resultsList = document.getElementById('results-list');
+
+  searchInput.addEventListener('input', function() {
+    const term = this.value.toLowerCase().trim();
+
+    // Niba nta jambo washizemo, subira
+    if (term === '') {
+      // Kugarura byose
+      Array.from(content.children).forEach(elem => {
+        elem.classList.remove('hidden');
+      });
+      resultsContainer.style.display = 'none';
+      return;
+    }
+
+    // Reba ibice byose biri muri content
+    const allElements = content.querySelectorAll('*');
+    let foundAny = false;
+
+    resultsList.innerHTML = '';
+
+    allElements.forEach(elem => {
+      // Niba element ari text
+      if (elem.children.length === 0 && elem.innerText.toLowerCase().includes(term)) {
+        // Kwerekana element
+        // Kora ngo usubize ku murongo wabonetse
+        const parent = elem.parentElement;
+        parent.classList.remove('hidden');
+        // Shyiramo ibyo wabonye mu results
+        const li = document.createElement('li');
+        li.innerText = 'Mu gice: "' + parent.tagName.toLowerCase() + '" — ' + parent.innerText.trim().substring(0, 100) + '...';
+        resultsList.appendChild(li);
+        foundAny = true;
+      } else {
+        // Ubundi, wirinde
+        // Si ngombwa gukuraho buri element
+        // Icyakora ushobora no guhitamo kubikuraho
+        // parent.classList.add('hidden');
+      }
+    });
+
+    if (foundAny) {
+      resultsContainer.style.display = 'block';
+    } else {
+      resultsContainer.style.display = 'none';
+    }
+  });
+  </script>
+</body>
+</html>

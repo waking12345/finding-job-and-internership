@@ -1,0 +1,989 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finding Job & Internship</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #1a1a1a;
+      color: white;
+    }
+
+    header {
+      background-color: #007BFF;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .buttons-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .company-btn {
+      background-color: #665e5e;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 20%;
+    }
+
+    .company-btn:hover {
+      background-color: #102d4d;
+    }
+
+    #company-info {
+      width: 60%;
+      height: 470px;
+      display: none;
+      background-color: #333;
+      padding: 6px;
+      
+      border-radius: 10px;
+      margin-left: 15%;
+      font-size: 20px;
+      position: relative;
+    }
+
+    #companyLogo {
+      width: 120px;
+      height: auto;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .application-form {
+      display: none;
+      background-color: #222;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 10px;
+      max-width: 500px;
+      color: blue;
+    }
+
+    label, input, textarea, select {
+      display: block;
+      width: 100%;
+      margin-bottom: 10px;
+      font-size: 16px;
+      color: blue;
+    }
+
+    input, textarea, select {
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #28a745;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button.cancel-btn {
+      background-color: #dc3545;
+      margin-left: 10px;
+    }
+
+    #formMessage {
+      margin-top: 10px;
+      font-size: 16px;
+      color: red;
+    }
+
+    #applyContainer {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    footer {
+      background-color: #030303;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+    
+    /* Responsive */
+    @media(max-width: 768px) {
+      #header {
+        flex-direction: column;
+        align-items: center;
+      }
+      #search-container {
+        width: 100%;
+      }
+      #search-box {
+        width: 80%;
+      }
+      nav ul {
+        flex-direction: column;
+      }
+      .company-btn {
+        width: 45%;
+      }
+      #company-info {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .application-form {
+        max-width: 90%;
+      }
+    }
+
+    /* Header */
+    #header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #298f1f;
+      padding: 15px 20px;
+      flex-wrap: wrap;
+    }
+    #header h1 {
+      margin: 0;
+      color: #fff;
+      font-size: 24px;
+    }
+    #search-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+    }
+    #search-box {
+      width: 50%;
+      max-width: 500px;
+    }
+    #search-box input {
+      width: 100%;
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    #buttons {
+      display: flex;
+      gap: 10px;
+    }
+    #sign-in, #sign-up {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    nav ul li a.active {
+  border-bottom: 2px solid #5683d6; /* Umurongo wo hasi w'ubururu */
+  color: #3003d1;
+  font-weight: bold;
+}
+    #sign-in {
+      background-color: skyblue;
+    }
+    #sign-up {
+      background-color: orange;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    nav ul {
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+      margin: 0;
+      list-style: none;
+    }
+    nav ul li {
+      margin: 0 15px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      color: #333;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+    nav ul li a:hover {
+      background-color: #298f1f;
+      color: #fff;
+    }
+    .hero {width: 92%;
+
+      position: relative;
+      padding: 50px 54px;
+      text-align: center;
+      overflow: hidden;
+      color: black;
+      background-color: #000000;
+      min-height: 1000px;
+    }
+  </style>
+</head>
+<body>
+  <div id="header">
+    <h1>Finding Job & Internship</h1>
+    <div id="search-container">
+      <div id="search-box">
+       <input class="search-input" type="text" placeholder="Search for jobs or internships..." />
+      </div>
+    </div>
+    <div id="buttons">
+      <button id="sign-in">Sign In</button>
+      <button id="sign-up">Sign Up</button>
+    </div>
+  </div>
+  <!-- Search Results Display -->
+<div id="search-results" style="display:none;">
+  <h4>Results:</h4>
+  <ul id="results-list"></ul>
+</div>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="home.html" id="home-link">Home</a></li>
+      <li><a href="internership.html" id="internership-link">Internership</a></li>
+      <li><a href="job.html" id="job-link">Job</a></li>
+      <li><a href="advertisement.html" id="advertisement-link">Advertisement</a></li>
+      <li><a href="aboutus.html" id="aboutus-link">About Us</a></li>
+      <li><a href="help.html" id="help-link">Help</a></li>
+    </ul>
+  </nav>
+
+  <div id="hero" class="hero">
+    <h1 style="text-align: center; color: #2583e9; margin-bottom: 20px; margin-top: 30px; font-size: 45px;">
+      Finding Internships Opportunities in Rwanda
+    </h1><br>
+
+    <div class="buttons-container" id="buttonsContainer"></div>
+
+    <div id="company-info">
+      <button id="close-btn" title="Close" style="margin-top: -230px;border-radius: 10px;position: relative;margin-left: 95%;background-color: red;">&times;</button>
+      <center><img id="companyLogo" src="" alt="Company Logo" /></center>
+      <p><strong>Name:</strong> <span id="companyName"></span></p>
+      <p><strong>Date:</strong> <span id="companyDate"></span></p>
+      <p><strong>Location:</strong> <span id="companyLocation"></span></p>
+      <p><strong>Deadline:</strong> <span id="companyDeadline"></span></p>
+      <p><strong>Details:</strong> <span id="companyDetails"></span></p>
+      <div id="applyContainer">
+        <button id="showFormBtn">Apply Now</button>
+      </div>
+    </div>
+
+    <!-- Forms for each company -->
+    <!-- Bank of Kigali form -->
+    <form id="form-0" class="application-form">
+      <h2>Application Form - Bank of Kigali</h2>
+      <label>First Name</label>
+      <input type="text" id="bk_nam1" required />
+
+      <label>Last Name</label>
+      <input type="text" id="bk_nam2" required />
+
+      <label>Email Address</label>
+      <input type="email" id="bk_em" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="bk_phone" required />
+
+      <label>ID Number</label>
+      <input type="text" id="bk_idm" required />
+
+      <label>Date of Birth</label>
+      <input type="date" id="bk_dat" required />
+
+      <label>Application Letter</label>
+      <textarea id="bk_appLetter" required></textarea>
+
+      <label>CV Description</label>
+      <textarea id="bk_cvLetter" required></textarea>
+
+      <button class="registerBtn" data-form="0">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- MTN Rwanda form -->
+    <form id="form-1" class="application-form">
+      <h2>Application Form - MTN Rwanda</h2>
+      <label>Full Name</label>
+      <input type="text" id="mtn_fullname" required />
+
+      <label>Email Address</label>
+      <input type="email" id="mtn_email" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="mtn_phone" required />
+
+      <label>University/College</label>
+      <input type="text" id="mtn_university" required />
+
+      <label>Field of Study</label>
+      <input type="text" id="mtn_field" required />
+
+      <label>Internship Duration (months)</label>
+      <select id="mtn_duration" required>
+        <option value="">Select duration</option>
+        <option value="1">1</option>
+        <option value="3">3</option>
+        <option value="6">6</option>
+      </select>
+
+      <button class="registerBtn" data-form="1">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- RDB form -->
+    <form id="form-2" class="application-form">
+      <h2>Application Form - RDB</h2>
+      <label>First Name</label>
+      <input type="text" id="rdb_nam1" required />
+
+      <label>Last Name</label>
+      <input type="text" id="rdb_nam2" required />
+
+      <label>Email Address</label>
+      <input type="email" id="rdb_em" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="rdb_phone" required />
+
+      <label>Area of Interest</label>
+      <input type="text" id="rdb_interest" required />
+
+      <label>Motivation Letter</label>
+      <textarea id="rdb_motivation" required></textarea>
+
+      <button class="registerBtn" data-form="2">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- BRALIRWA form -->
+    <form id="form-3" class="application-form">
+      <h2>Application Form - BRALIRWA</h2>
+      <label>First Name</label>
+      <input type="text" id="bralirwa_nam1" required />
+
+      <label>Last Name</label>
+      <input type="text" id="bralirwa_nam2" required />
+
+      <label>Email Address</label>
+      <input type="email" id="bralirwa_em" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="bralirwa_phone" required />
+
+      <label>Preferred Department</label>
+      <select id="bralirwa_department" required>
+        <option value="">Select department</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Production">Production</option>
+        <option value="Sales">Sales</option>
+      </select>
+
+      <button class="registerBtn" data-form="3">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- MINEDUC form -->
+    <form id="form-4" class="application-form">
+      <h2>Application Form - MINEDUC</h2>
+      <label>Full Name</label>
+      <input type="text" id="mineduc_fullname" required />
+
+      <label>Email Address</label>
+      <input type="email" id="mineduc_email" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="mineduc_phone" required />
+
+      <label>Field of Research</label>
+      <input type="text" id="mineduc_field" required />
+
+      <label>Expected Graduation Year</label>
+      <input type="number" id="mineduc_gradYear" min="2000" max="2100" required />
+
+      <button class="registerBtn" data-form="4">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- WASAC Ltd form -->
+    <form id="form-5" class="application-form">
+      <h2>Application Form - WASAC Ltd</h2>
+      <label>First Name</label>
+      <input type="text" id="wasac_nam1" required />
+
+      <label>Last Name</label>
+      <input type="text" id="wasac_nam2" required />
+
+      <label>Email Address</label>
+      <input type="email" id="wasac_em" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="wasac_phone" required />
+
+      <label>Technical Skills</label>
+      <textarea id="wasac_skills" required></textarea>
+
+      <button class="registerBtn" data-form="5">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- REG Rwanda form -->
+    <form id="form-6" class="application-form">
+      <h2>Application Form - REG Rwanda</h2>
+      <label>Full Name</label>
+      <input type="text" id="reg_fullname" required />
+
+      <label>Email Address</label>
+      <input type="email" id="reg_email" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="reg_phone" required />
+
+      <label>Engineering Discipline</label>
+      <input type="text" id="reg_discipline" required />
+
+      <label>Internship Period</label>
+      <select id="reg_period" required>
+        <option value="">Select period</option>
+        <option value="3 Months">3 Months</option>
+        <option value="6 Months">6 Months</option>
+      </select>
+
+      <button class="registerBtn" data-form="6">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- RBC form -->
+    <form id="form-7" class="application-form">
+      <h2>Application Form - RBC</h2>
+      <label>First Name</label>
+      <input type="text" id="rbc_nam1" required />
+
+      <label>Last Name</label>
+      <input type="text" id="rbc_nam2" required />
+
+      <label>Email Address</label>
+      <input type="email" id="rbc_em" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="rbc_phone" required />
+
+      <label>Medical Background</label>
+      <textarea id="rbc_medical" required></textarea>
+
+      <button class="registerBtn" data-form="7">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- REMA form -->
+    <form id="form-8" class="application-form">
+      <h2>Application Form - REMA</h2>
+      <label>Full Name</label>
+      <input type="text" id="rema_fullname" required />
+
+      <label>Email Address</label>
+      <input type="email" id="rema_email" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="rema_phone" required />
+
+      <label>Environmental Interest</label>
+      <textarea id="rema_interest" required></textarea>
+
+      <button class="registerBtn" data-form="8">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- MINAGRI form -->
+    <form id="form-9" class="application-form">
+      <h2>Application Form - MINAGRI</h2>
+      <label>First Name</label>
+      <input type="text" id="minagri_nam1" required />
+
+      <label>Last Name</label>
+      <input type="text" id="minagri_nam2" required />
+
+      <label>Email Address</label>
+      <input type="email" id="minagri_em" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="minagri_phone" required />
+
+      <label>Agriculture Experience (years)</label>
+      <input type="number" id="minagri_exp" min="0" max="50" required />
+
+      <button class="registerBtn" data-form="9">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- UR form -->
+    <form id="form-10" class="application-form">
+      <h2>Application Form - UR</h2>
+      <label>Full Name</label>
+      <input type="text" id="ur_fullname" required />
+
+      <label>Email Address</label>
+      <input type="email" id="ur_email" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="ur_phone" required />
+
+      <label>Department</label>
+      <input type="text" id="ur_department" required />
+
+      <label>Expected Graduation Date</label>
+      <input type="date" id="ur_gradDate" required />
+
+      <button class="registerBtn" data-form="10">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- UNILAK form -->
+    <form id="form-11" class="application-form">
+      <h2>Application Form - UNILAK</h2>
+      <label>First Name</label>
+      <input type="text" id="unilak_nam1" required />
+
+      <label>Last Name</label>
+      <input type="text" id="unilak_nam2" required />
+
+      <label>Email Address</label>
+      <input type="email" id="unilak_em" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="unilak_phone" required />
+
+      <label>Research Topic</label>
+      <textarea id="unilak_topic" required></textarea>
+
+      <button class="registerBtn" data-form="11">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- INATEK form -->
+    <form id="form-12" class="application-form">
+      <h2>Application Form - INATEK</h2>
+      <label>Full Name</label>
+      <input type="text" id="inatek_fullname" required />
+
+      <label>Email Address</label>
+      <input type="email" id="inatek_email" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="inatek_phone" required />
+
+      <label>Veterinary Interest</label>
+      <textarea id="inatek_interest" required></textarea>
+
+      <button class="registerBtn" data-form="12">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- Irembo Ltd form -->
+    <form id="form-13" class="application-form">
+      <h2>Application Form - Irembo Ltd</h2>
+      <label>Full Name</label>
+      <input type="text" id="irembo_fullname" required />
+
+      <label>Email Address</label>
+      <input type="email" id="irembo_email" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="irembo_phone" required />
+
+      <label>Programming Languages Known</label>
+      <textarea id="irembo_languages" required></textarea>
+
+      <button class="registerBtn" data-form="13">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- RTB Rwanda form -->
+    <form id="form-14" class="application-form">
+      <h2>Application Form - RTB Rwanda</h2>
+      <label>First Name</label>
+      <input type="text" id="rtb_nam1" required />
+
+      <label>Last Name</label>
+      <input type="text" id="rtb_nam2" required />
+
+      <label>Email Address</label>
+      <input type="email" id="rtb_em" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="rtb_phone" required />
+
+      <label>Technical Skills</label>
+      <textarea id="rtb_skills" required></textarea>
+
+      <button class="registerBtn" data-form="14">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+
+    <!-- Kigali Tech Hub form -->
+    <form id="form-15" class="application-form">
+      <h2>Application Form - Kigali Tech Hub</h2>
+      <label>Full Name</label>
+      <input type="text" id="kth_fullname" required />
+
+      <label>Email Address</label>
+      <input type="email" id="kth_email" required />
+
+      <label>Phone Number</label>
+      <input type="tel" id="kth_phone" required />
+
+      <label>Preferred Internship Area</label>
+      <select id="kth_area" required>
+        <option value="">Select area</option>
+        <option value="Software Engineering">Software Engineering</option>
+        <option value="Cybersecurity">Cybersecurity</option>
+        <option value="UI/UX Design">UI/UX Design</option>
+      </select>
+
+      <button class="registerBtn" data-form="15">Register</button>
+      <button type="reset" class="cancel-btn">Cancel</button>
+
+      <div class="formMessage"></div>
+    </form>
+  </div>
+<div style="width: 100%;height: 280px;background-color: #0f0c0c;
+color: white;text-align: center;justify-content: center;align-items: center;align-content: center;">
+
+  <h6 style="margin-right: 90%;font-size: 15px;">
+    OUR PARTERNER<br><br>
+    
+
+      <ul style="margin-right: 90%;font-size: 15px;">
+        <li>Netlify</li>
+        <li>Gmail</li>
+        <li>Google images</li>
+        <li>Github</li>
+        
+      </ul>
+
+
+  </h6>
+
+<p style="margin-top: -100px;">
+  <h5>CONTACT:</h5>
+ <strong> Phone:</strong>   0796011275<br>
+  <strong>Email:</strong>   gilbertkaranganwa2@gmail.com<br>
+  <strong>Instgram:</strong>   gilbert karanganwa<br>
+  <strong>Facebook:</strong>   GiLbert karanganwa<br>
+  <strong>Watsapp:</strong>   +250 796011275
+</p>
+&copy; 2025 Finding Job & Internship Platform. All rights reserved.
+</div>
+
+  <script>
+     // Banziriza uri kuri iyi page
+  const currentPage = window.location.pathname;
+
+  // Gendagenda buri link urebe iyo ihuye
+  document.querySelectorAll("nav ul li a").forEach(link => {
+    if(link.href.includes(`${currentPage}`)) {
+      link.classList.add("active");
+    }
+  });
+    const companies = [
+      {
+        name: "Bank of Kigali",
+        date: "2025-12-10",
+        location: "Kigali",
+        deadline: "2 Weeks",
+        details: "Bank of Kigali is looking for interns in finance and banking departments.",
+        logo: "bank.png"
+      },
+      {
+        name: "MTN Rwanda",
+        date: "2025-12-05",
+        location: "Kigali",
+        deadline: "1 Month",
+        details: "MTN Rwanda offers internships in customer service and network operations.",
+        logo: "g.png"
+      },
+      {
+        name: "RDB",
+        date: "2025-12-20",
+        location: "Kigali",
+        deadline: "3 Weeks",
+        details: "RDB provides opportunities in tourism, investment, and policy.",
+        logo: "r.png"
+      },
+      {
+        name: "BRALIRWA",
+        date: "2025-12-15",
+        location: "Musanze",
+        deadline: "2 Weeks",
+        details: "BRALIRWA is hiring interns in marketing and production.",
+        logo: "brar.png"
+      },
+      {
+        name: "MINEDUC",
+        date: "2025-12-01",
+        location: "Kigali",
+        deadline: "1 Month",
+        details: "MINEDUC offers educational research and policy internships.",
+        logo: "oip.webp"
+      },
+      {
+        name: "WASAC Ltd",
+        date: "2025-12-11",
+        location: "Huye",
+        deadline: "2 Weeks",
+        details: "WASAC needs technical interns in water treatment.",
+        logo: "wa.jpeg"
+      },
+      {
+        name: "REG Rwanda",
+        date: "2025-12-20",
+        location: "Nyagatare",
+        deadline: "3 Weeks",
+        details: "REG provides electrical engineering internship opportunities.",
+        logo: "reg.png"
+      },
+      {
+        name: "RBC",
+        date: "2025-12-18",
+        location: "Kigali",
+        deadline: "1 Week",
+        details: "RBC is hiring interns in medical and health departments.",
+        logo: "rbc.jpeg"
+      },
+      {
+        name: "REMA",
+        date: "2025-12-30",
+        location: "Rubavu",
+        deadline: "2 Weeks",
+        details: "REMA is offering internships in environment and sustainability.",
+        logo: "re.png"
+      },
+      {
+        name: "MINAGRI",
+        date: "2025-12-15",
+        location: "Muhanga",
+        deadline: "1 Month",
+        details: "MINAGRI offers internships in agriculture development.",
+        logo: "min.jpeg"
+      },
+      {
+        name: "UR",
+        date: "2025-12-22",
+        location: "Butare",
+        deadline: "2 Weeks",
+        details: "UR is looking for ICT and Engineering interns.",
+        logo: "ur.png"
+      },
+      {
+        name: "UNILAK",
+        date: "2025-12-10",
+        location: "Kigali",
+        deadline: "3 Weeks",
+        details: "UNILAK provides research internships.",
+        logo: "un.png"
+      },
+      {
+        name: "INATEK",
+        date: "2025-12-08",
+        location: "Ngoma",
+        deadline: "2 Weeks",
+        details: "INATEK seeks agriculture and veterinary interns.",
+        logo: "ina.png"
+      },
+      {
+        name: "Irembo Ltd",
+        date: "2025-12-27",
+        location: "Kigali",
+        deadline: "2 Weeks",
+        details: "Irembo Ltd is offering internships in software development and user experience.",
+        logo: "ire.jpeg"
+      },
+      {
+        name: "RTB Rwanda",
+        date: "2025-12-29",
+        location: "Kayonza",
+        deadline: "3 Weeks",
+        details: "RTB Rwanda is hiring interns in technical education and administration.",
+        logo: "rtb.png"
+      },
+      {
+        name: "Kigali Tech Hub",
+        date: "2025-12-25",
+        location: "Kigali",
+        deadline: "1 Week",
+        details: "Kigali Tech Hub is accepting applications for internships in software engineering, cybersecurity, and UI/UX design.",
+        logo: "bk.webp"
+      }
+    ];
+
+    const container = document.getElementById('buttonsContainer');
+    const infoDiv = document.getElementById('company-info');
+    const nameSpan = document.getElementById('companyName');
+    const dateSpan = document.getElementById('companyDate');
+    const locationSpan = document.getElementById('companyLocation');
+    const deadlineSpan = document.getElementById('companyDeadline');
+    const detailsSpan = document.getElementById('companyDetails');
+    const logoImg = document.getElementById('companyLogo');
+    const showFormBtn = document.getElementById('showFormBtn');
+    const closeBtn = companyDetails.querySelector(".close-btn");
+
+    let selectedCompanyIndex = null;
+
+   
+    companies.forEach((company, index) => {
+      const btn = document.createElement('button');
+      btn.className = 'company-btn';
+      btn.innerHTML = `
+        <img src="${company.logo}" alt="${company.name} logo" style="width:60px; height:auto; display:block; margin: 0 auto 5px;" />
+        <span>${company.name}</span>
+      `;
+
+      btn.addEventListener('click', () => {
+        selectedCompanyIndex = index;
+        nameSpan.textContent = company.name;
+        dateSpan.textContent = company.date;
+        locationSpan.textContent = company.location;
+        deadlineSpan.textContent = company.deadline;
+        detailsSpan.textContent = company.details;
+        logoImg.src = company.logo;
+        logoImg.alt = company.name + " logo";
+
+        infoDiv.style.display = 'block';
+
+        // Hide all forms
+        document.querySelectorAll('.application-form').forEach(f => f.style.display = 'none');
+
+        // Hide the form initially; user clicks "Apply Now" to see form
+        showFormBtn.style.display = 'inline-block';
+        
+      });
+      
+      container.appendChild(btn);
+    });
+
+    showFormBtn.addEventListener('click', () => {
+      if (selectedCompanyIndex === null) return;
+      // Hide the button
+      showFormBtn.style.display = 'none';
+
+      // Show the corresponding form
+      document.querySelectorAll('.application-form').forEach(f => f.style.display = 'none');
+      const form = document.getElementById(`form-${selectedCompanyIndex}`);
+      if (form) {
+        form.style.display = 'block';
+        form.scrollIntoView({behavior: "smooth"});
+      }
+      closeBtn.onclick = () => {
+      companyDetails.style.display = "none";
+      clearForm();
+    };
+    });
+
+    // Add event listeners for all Register buttons on each form
+    document.querySelectorAll('.registerBtn').forEach(btn => {
+      btn.addEventListener('click', function(event) {
+        event.preventDefault();
+        const formIndex = this.getAttribute('data-form');
+        const form = document.getElementById(`form-${formIndex}`);
+        const messageBox = form.querySelector('.formMessage');
+
+        // Simple validation example: check required fields
+        const inputs = form.querySelectorAll('input, textarea, select');
+        let valid = true;
+        inputs.forEach(input => {
+          if (!input.value.trim()) {
+            valid = false;
+          }
+        });
+
+        if (!valid) {
+          messageBox.textContent = "❌ Please fill all required fields.";
+          messageBox.style.color = "red";
+          return;
+        }
+
+        messageBox.textContent = `✅ Your application for ${companies[formIndex].name} has been submitted successfully!`;
+        messageBox.style.color = "lightgreen";
+
+        form.reset();
+      });
+    });
+
+    // Cancel buttons hide the form and clear messages
+    document.querySelectorAll('.cancel-btn').forEach(cancelBtn => {
+      cancelBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const form = this.closest('form');
+        if (!form) return;
+        form.style.display = 'none';
+        form.querySelector('.formMessage').textContent = '';
+
+        // Show the Apply Now button again
+        showFormBtn.style.display = 'inline-block';
+        cancelBtn.style.display = 'none'
+        // Scroll back to company info
+        infoDiv.scrollIntoView({behavior: "smooth"});
+      });
+    });
+  </script>
+</body>
+</html>

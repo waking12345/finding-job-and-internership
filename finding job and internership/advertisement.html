@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finding Job & Internship</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+    }
+
+    #header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #298f1f;
+      padding: 15px 20px;
+      flex-wrap: wrap;
+      color: white;
+    }
+ nav ul li a.active {
+  border-bottom: 2px solid #5683d6; /* Umurongo wo hasi w'ubururu */
+  color: #3003d1;
+  font-weight: bold;
+}
+
+    #search-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    #search-box input {
+      width: 100%;
+      max-width: 400px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    #buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    #sign-in,
+    #sign-up {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #sign-in {
+      background-color: skyblue;
+    }
+
+    #sign-up {
+      background-color: orange;
+    }
+
+    nav {
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      padding: 10px 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #333;
+      padding: 8px 12px;
+      border-radius: 4px;
+    }
+
+    nav ul li a:hover {
+      background-color: #298f1f;
+      color: white;
+    }
+
+    .hero {
+      width: 92%;
+      background-color: #000000;
+      color: white;
+      padding: 50px 54px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      margin-top: -30px;
+    }
+
+    .hero p {
+      font-size: 20px;
+    }
+
+    .slider-container {
+      width: 100%;
+      margin: 30px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      position: relative;
+      background-color: #000000;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      width: 100%;
+      height: 400px;
+      flex-shrink: 0;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .prev,
+    .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.4);
+      border: none;
+      color: white;
+      padding: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    .ad-section {
+      padding: 40px 20px;
+      background-color: #c6f180;
+      text-align: center;
+    }
+
+    .ad-section h2 {
+      color: #000;
+      margin-bottom: 30px;
+    }
+
+    .ad-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      min-height: 400px;
+    }
+
+    .ad-card {
+      background-color: #fff;
+      width: 300px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: left;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .ad-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ad-card h3 {
+      color: #000;
+      margin: 0;
+    }
+
+    .ad-card p {
+      font-size: 14px;
+      margin: 8px 0;
+      color: #298f1f;
+    }
+
+    .apply {
+      display: inline-block;
+      margin-top: 10px;
+      background-color: #298f1f;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      width: 24%;
+      height: 15px;
+      background-color: green;
+    }
+
+    .apply:hover {
+      background-color: #45a049;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+      .ad-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .slider-container {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="header">
+  <h1>Finding Job & Internship</h1>
+  <div id="search-container">
+    <div id="search-box">
+     <input class="search-input" type="text" placeholder="Search for jobs or internships..." />
+    </div>
+  </div>
+  <div id="buttons">
+    <button id="sign-in">Sign In</button>
+    <button id="sign-up">Sign Up</button>
+  </div>
+</div>
+<!-- Search Results Display -->
+<div id="search-results" style="display:none;">
+  <h4>Results:</h4>
+  <ul id="results-list"></ul>
+</div>
+
+<nav>
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li><a href="internership.html">Internership</a></li>
+    <li><a href="job.html">Job</a></li>
+    <li><a href="advertisement.html">Advertisement</a></li>
+    <li><a href="aboutus.html">About Us</a></li>
+    <li><a href="help.html">Help</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <h2>Welcome to Our Job & Internship Platform</h2>
+  <p>Find your dream opportunity today!</p>
+
+  <div class="slider-container">
+    <div class="slides" id="slides">
+      <div class="slide"><img src="" alt="Job 1"></div>
+      <div class="slide"><img src="img/slide2.jpg" alt="Job 2"></div>
+      <div class="slide"><img src="img/slide3.jpg" alt="Job 3"></div>
+    </div>
+    <button class="prev" onclick="moveSlide(-1)">❮</button>
+    <button class="next" onclick="moveSlide(1)">❯</button>
+  </div><br><br><br>
+
+  <h2>Latest Job & Internership Advertisements</h2>
+  <div class="ad-grid" id="adGrid"></div>
+</div>
+
+<div style="width: 100%;height: 280px;background-color: #0f0c0c;
+color: white;text-align: center;justify-content: center;align-items: center;align-content: center;">
+
+  <h6 style="margin-right: 90%;font-size: 15px;">
+    OUR PARTERNER<br><br>
+    
+
+      <ul style="margin-right: 90%;font-size: 15px;">
+        <li>Netlify</li>
+        <li>Gmail</li>
+        <li>Google images</li>
+        <li>Github</li>
+        
+      </ul>
+
+
+  </h6>
+
+<p style="margin-top: -100px;">
+  <h5>CONTACT:</h5>
+ <strong> Phone:</strong>   0796011275<br>
+  <strong>Email:</strong>   gilbertkaranganwa2@gmail.com<br>
+  <strong>Instgram:</strong>   gilbert karanganwa<br>
+  <strong>Facebook:</strong>   GiLbert karanganwa<br>
+  <strong>Watsapp:</strong>   +250 796011275
+</p>
+&copy; 2025 Finding Job & Internship Platform. All rights reserved.
+</div>
+
+<script>
+  
+
+  // Banziriza uri kuri iyi page
+  const currentPage = window.location.pathname;
+
+  // Gendagenda buri link urebe iyo ihuye
+  document.querySelectorAll("nav ul li a").forEach(link => {
+    if(link.href.includes(`${currentPage}`)) {
+      link.classList.add("active");
+    }
+  });
+  // Slider logic
+  let currentIndex = 0;
+  const slides = document.getElementById("slides");
+
+  function moveSlide(direction) {
+    const totalSlides = slides.children.length;
+    currentIndex = (currentIndex + direction + totalSlides) % totalSlides;
+    slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+  }
+
+  setInterval(() => moveSlide(1), 5000);
+
+  // Advertisement cards
+  const adGrid = document.getElementById('adGrid');
+
+  const ads = [
+    { title: "Front-End Developer", location: "Kigali", deadline: "Aug 10, 2025", desc: 'HTML, CSS, JS skills <br><br><a href="job.html"><button style="width: 40%;border-radius: 5px;height: 30px;background: green;">Apply Now</button></a>' },
+    { title: "Marketing Intern", location: "Musanze", deadline: "Aug 5, 2025", desc: 'Marketing and sales <br><br><a href="internership.html"><button style="width: 40%;border-radius: 5px;height: 30px;background: green;">Apply Now</button></a>' },
+    { title: "UI/UX Designer", location: "Huye", deadline: "Aug 15, 2025", desc: 'Figma, Adobe XD <br><br><a href="job.html"><button style="width: 40%;border-radius: 5px;height: 30px;background: green;">Apply Now</button></a>' },
+    { title: "Software Tester", location: "Rubavu", deadline: "Aug 20, 2025", desc: 'Bug testing <br><br><a href="job.html"><button style="width: 40%;border-radius: 5px;height: 30px;background: green;">Apply Now</button></a>' },
+    { title: "Backend Developer", location: "Nyagatare", deadline: "Aug 12, 2025", desc: 'Node.js & DBs <br><br><a href="job.html"><button style="width: 40%;border-radius: 5px;height: 30px;background: green;">Apply Now</button></a>' },
+    { title: "Data Analyst", location: "Rwamagana", deadline: "Aug 22, 2025", desc: 'Python, SQL <br><br><a href="job.html"><button style="width: 40%;border-radius: 5px;height: 30px;background: green;">Apply Now</button></a>' },
+  ];
+
+  let pageIndex = 0;
+
+  function renderAds() {
+    adGrid.innerHTML = "";
+    const pageAds = ads.slice(pageIndex * 6, pageIndex * 6 + 6);
+    pageAds.forEach(ad => {
+      const card = document.createElement("div");
+      card.className = "ad-card";
+      card.innerHTML = `
+        <h3>${ad.title}</h3>
+        <p><strong>Location:</strong> ${ad.location}</p>
+        <p><strong>Deadline:</strong> ${ad.deadline}</p>
+        <p>${ad.desc}</p>
+      `;
+      adGrid.appendChild(card);
+      setTimeout(() => card.classList.add("show"), 100);
+    });
+    pageIndex = (pageIndex + 1) % Math.ceil(ads.length / 6);
+  }
+
+  renderAds();
+  setInterval(renderAds, 10000);
+</script>
+
+</body>
+</html>
